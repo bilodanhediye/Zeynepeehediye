@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeynep'e Özel ✨</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fffaf0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            padding: 20px;
+            z-index: 2;
+        }
+
+        .profile-pic {
+            width: 200px;
+            height: 200px; 
+            object-fit: cover;
+            border-radius: 50%; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 5px solid white;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #4a4a4a;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        #magic-btn {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            background-color: #ffb703;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 183, 3, 0.4);
+        }
+
+        #magic-btn:hover {
+            transform: scale(1.1);
+            background-color: #fb8500;
+        }
+
+        #surprise {
+            display: none;
+            margin-top: 10px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* İpucu Metni Animasyonu */
+        .hint-text {
+            color: #fb8500;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            animation: float 2s infinite ease-in-out;
+            display: block;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .main-flower {
+            font-size: 100px;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.3s ease;
+            user-select: none;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+            margin-bottom: 15px;
+        }
+
+        .main-flower:active {
+            transform: scale(0.8);
+        }
+
+        .note {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            border: 1px solid #ffe8d6;
+            padding: 25px;
+            border-radius: 30px;
+            max-width: 380px;
+            margin: 10px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .note strong {
+            display: block;
+            margin-top: 15px;
+            color: #d4a373;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        /* Parçacıklar */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) rotate(var(--tr)); opacity: 0; }
+        }
+
+        .emoji {
+            position: fixed;
+            top: -50px;
+            font-size: 2rem;
+            user-select: none;
+            z-index: 1;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="ftrf.jpg" alt="Zeynep" class="profile-pic">
+        
+        <h1 id="title">Merhaba Zeynep ✨</h1>
+        
+        <button id="magic-btn" onclick="showSurprise()">Buraya Tıklar mısın?</button>
+
+        <div id="surprise">
+            <span class="hint-text">👆 Çiçeğe dokunmayı unutma!</span>
+            <div class="main-flower" onclick="burstEmojis(event)">🌼</div>
+            
+            <div class="note">
+                <p>Dünyada binlerce çiçek var ama bazılarının enerjisi çevresini gerçekten güzelleştirir.</p>
+                <p>Tıpkı varlığın gibi...</p>
+                <p>Hayatın, bu papatya kadar saf ve neşe dolu geçsin. Her dokunuşunda mutluluk çoğalsın istedim.</p>
+                <strong>"Seninle her mevsim bahar, her gün yeni bir çiçek gibi Zeynep."</strong>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSurprise() {
+            const btn = document.getElementById('magic-btn');
+            const surprise = document.getElementById('surprise');
+            btn.style.display = 'none';
+            surprise.style.display = 'block';
+            createEmojiRain();
+        }
+
+        function createEmojiRain() {
+            const emojis = ['🌸', '🌼', '✨', '💖', '💐', '🌻', '🌷', '❤️', '🎉'];
+            const count = 60; 
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const emojiEl = document.createElement('div');
+                    emojiEl.className = 'emoji';
+                    emojiEl.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    emojiEl.style.left = Math.random() * 100 + 'vw';
+                    const duration = Math.random() * 3 + 2; 
+                    emojiEl.style.animationDuration = duration + 's';
+                    emojiEl.style.fontSize = Math.random() * 20 + 20 + 'px';
+                    document.body.appendChild(emojiEl);
+                    setTimeout(() => { emojiEl.remove(); }, duration * 1000);
+                }, i * 80);
+            }
+        }
+
+        function burstEmojis(e) {
+            const burstEmojis = ['💖', '🌸', '🌼', '✨', '❤️', '🌷', '🦋', '💐'];
+            const amount = 30; // Patlama miktarını biraz daha artırdım
+            for (let i = 0; i < amount; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.innerText = burstEmojis[Math.floor(Math.random() * burstEmojis.length)];
+                const x = e.clientX;
+                const y = e.clientY;
+                p.style.left = x + 'px';
+                p.style.top = y + 'px';
+                const tx = (Math.random() - 0.5) * 500 + 'px';
+                const ty = (Math.random() - 0.5) * 500 + 'px';
+                const tr = Math.random() * 720 + 'deg';
+                p.style.setProperty('--tx', tx);
+                p.style.setProperty('--ty', ty);
+                p.style.setProperty('--tr', tr);
+                p.style.fontSize = Math.random() * 25 + 20 + 'px';
+                document.body.appendChild(p);
+                setTimeout(() => { p.remove(); }, 1000);
+            }
+        }
+    </script>
+
+</body>
+</html>
